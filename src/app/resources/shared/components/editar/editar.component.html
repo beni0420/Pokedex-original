@@ -1,0 +1,152 @@
+<p-card
+	class="flex justify-content-center flex-wrap"
+	[style]="{
+		width: '57rem',
+		marginBottom: '2rem',
+		'background-color': '#E3E3E3'
+	}"
+>
+	<h1 class="flex justify-content-center mb-6 mt-0">Editar Pokémon</h1>
+	<form
+		(ngSubmit)="onSubmit()"
+		#pokemonForm="ngForm"
+		class="flex flex-wrap gap-2 mb-4 align-items-end ml-8 mr-5"
+	>
+		<p-iftalabel>
+			<input
+				pInputText
+				id="id"
+				name="id"
+				[(ngModel)]="formularioPokemon.id"
+				autocomplete="off"
+				disabled
+			/>
+			<label for="id">ID</label>
+		</p-iftalabel>
+		<p-iftalabel>
+			<input
+				pInputText
+				id="nombre"
+				name="nombre"
+				[(ngModel)]="formularioPokemon.nombre"
+				autocomplete="off"
+			/>
+			<label for="nombre">Nombre</label>
+		</p-iftalabel>
+		<p-iftalabel>
+			<input
+				pInputText
+				id="tipo"
+				name="tipo"
+				[(ngModel)]="formularioPokemon.tipo"
+				autocomplete="off"
+			/>
+			<label for="tipo">Tipo</label>
+		</p-iftalabel>
+		<p-iftalabel>
+			<input
+				pInputText
+				id="evolucion"
+				name="evolucion"
+				[(ngModel)]="formularioPokemon.evolucion"
+				autocomplete="off"
+			/>
+			<label for="evolucion">Evolución</label>
+		</p-iftalabel>
+		<p-iftalabel>
+			<select
+				id="es_evolucion"
+				name="es_evolucion"
+				[(ngModel)]="formularioPokemon.es_evolucion"
+				required
+				class="p-inputtext"
+			>
+				<option [ngValue]="undefined" disabled selected>
+					Selecciona...
+				</option>
+				<option [ngValue]="true">Sí</option>
+				<option [ngValue]="false">No</option>
+			</select>
+			<label for="es_evolucion">¿Es evolución?</label>
+		</p-iftalabel>
+		<p-iftalabel>
+			<input
+				pInputText
+				id="habilidades"
+				name="habilidades"
+				[(ngModel)]="formularioPokemon.habilidadesString"
+				autocomplete="off"
+			/>
+			<label for="evolucion">Habilidades</label>
+		</p-iftalabel>
+
+		<div class="w-full">
+			<p-iftalabel>
+				<input
+					type="file"
+					(change)="onFileSelected($event)"
+					accept="image/*"
+					class="p-inputtext"
+				/>
+				<label>Imagen</label>
+				<!-- Mostrar preview y nombre de la imagen nueva si hay -->
+				<div *ngIf="nombreArchivoSeleccionado; else actual">
+					<label>Imagen nueva:</label><br />
+					<img
+						[src]="imagenBase64"
+						width="120"
+						style="display: block; margin-bottom: 8px"
+					/>
+				</div>
+
+				<!-- Mostrar preview y nombre de la imagen actual si no hay nueva -->
+				<ng-template #actual>
+					<label>Imagen actual:</label><br />
+					<img
+						[src]="formularioPokemon.imagen_base64"
+						width="120"
+						style="display: block; margin-bottom: 8px"
+					/>
+				</ng-template>
+				<!-- Mensaje informativo -->
+				<small
+					class="p-text-secondary"
+					style="display: block; margin-top: 4px"
+				>
+					La imagen actual se mantendrá si no se selecciona una nueva.
+				</small>
+			</p-iftalabel>
+		</div>
+
+		<div class="w-full flex justify-content-center mt-3 gap-2">
+		<button pButton type="submit" label="Guardar"></button>
+		<button
+			pButton
+			type="button"
+			label="Cancelar"
+			severity="secondary"
+			(click)="cancelarEdicion()"
+		></button>
+		</div>
+	</form>
+	<p-dialog
+		[(visible)]="visibleDialog"
+		[modal]="true"
+		[style]="{ width: '20rem' }"
+	>
+		<div class="flex flex-column align-items-center justify-content-center">
+			<i
+				class="pi pi-check-circle"
+				style="font-size: 2rem; color: green"
+			></i>
+			<p class="mt-3 mb-0">{{ mensajeDialog }}</p>
+			<button
+				pButton
+				type="button"
+				label="Volver a la tabla"
+				class="mt-4"
+				(click)="volverATabla()"
+			></button>
+		</div>
+	</p-dialog>
+</p-card>

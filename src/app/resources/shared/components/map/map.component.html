@@ -1,0 +1,17 @@
+<p-card
+	class="flex justify-content-center flex-wrap"
+	[style]="{ width: '65rem', marginBottom: '2rem' }"
+>
+	<div class="flex justify-content-center">
+		<google-map [center]="center" [zoom]="zoom" height="300px">
+			<map-marker
+				*ngFor="let marker of markers"
+				[position]="marker.position"
+				[title]="marker.title"
+			></map-marker>
+			<div style="margin-top: 2rem; text-align: center; font-size: large">
+				¿Dónde encontrarme?
+			</div>
+		</google-map>
+	</div>
+</p-card>

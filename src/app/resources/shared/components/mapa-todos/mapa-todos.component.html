@@ -1,0 +1,60 @@
+<div class="map-wrapper">
+	<google-map [center]="center" [zoom]="zoom" height="550px" width="100%">
+		<map-marker
+			#markerRef="mapMarker"
+			*ngFor="let marker of markers"
+			[position]="marker.position"
+			[title]="marker.title"
+			(mapClick)="onMarkerClick(marker, markerRef)"
+			(mapMouseOver)="onMarkerClick(marker, markerRef)"
+		>
+		</map-marker>
+	</google-map>
+	<div class="vineta" *ngIf="selectedPokemon">
+		<strong class="centro">{{ selectedPokemon.nombre }}</strong
+		><br />
+        <div class="centroicons">
+        <img 
+			*ngFor="let img of selectedPokemon?.tiposImg"
+			[src]="img"
+			[alt]="selectedPokemon?.nombre"
+			width="30"
+			style="margin: 0 4px"
+		/>
+        </div>
+
+		<img
+			class="centro"
+			*ngIf="selectedPokemon.imagen_base64"
+			[src]="
+				selectedPokemon.imagen_base64.startsWith('data:image')
+					? selectedPokemon.imagen_base64
+					: 'https://apipokemon-s23k.onrender.com' +
+					  selectedPokemon.imagen_base64
+			"
+			alt="{{ selectedPokemon.nombre }}"
+			width="70"
+		/><br />
+        <strong>Evolución (?): </strong><p-tag
+						[value]="selectedPokemon.es_evolucion"
+						[severity]="selectedPokemon.es_evolucion ? 'success' : 'danger'"
+					></p-tag><br>
+		
+		<br>
+		<ng-container *ngFor="let habilidad of selectedPokemon.habilidades">
+			<p-tag [value]="habilidad" class="amarillo separacion"></p-tag> </ng-container
+		><br/><br>
+		<strong>Evolución: </strong>{{ selectedPokemon.evolucion }}<br />
+
+		<model-viewer
+			[src]="selectedPokemon.src"
+			[alt]="selectedPokemon.alt"
+			auto-rotate
+			camera-controls
+			ar
+			shadow-intensity="1"
+			style="width: 100%; height: 270px"
+		>
+		</model-viewer>
+	</div>
+</div>

@@ -1,0 +1,23 @@
+<p-card
+	class="flex justify-content-center flex-wrap"
+	[style]="{ width: '65rem' }"
+>
+	<ng-container *ngIf="pokemon; else noId">
+		<model-viewer
+			[src]="pokemon.src"
+			[alt]="pokemon.alt"
+			auto-rotate
+			camera-controls
+			ar
+			shadow-intensity="1"
+			style="width: 100%; height: 270px"
+		>
+		</model-viewer>
+        <div style="margin-top: 1rem;text-align: center;">
+            <i>{{pokemon.credit}}</i>
+        </div>
+	</ng-container>
+	<ng-template #noId>
+		<p>No se ha proporcionado un ID de Pokémon.</p>
+	</ng-template>
+</p-card>

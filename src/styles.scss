@@ -1,0 +1,55 @@
+/* You can add global styles to this file, and also import other style files */
+@import "primeicons/primeicons.css";
+
+.amarillo.p-tag {
+  background: #fff1b9 !important;
+  color: #8b7313 !important;
+  margin-top: 3%;
+}
+
+.azul .p-button {
+  background: #4d4bdc !important;
+  border-color: #4d4bdc !important;
+  color: #ffffff !important;
+  margin-top: 3%;
+}
+
+.azul .p-button:hover,
+.azul .p-button:focus {
+  background: #302F95 !important;
+  border-color: #302F95 !important;
+  color: #ffffff !important;
+}
+
+.morado .p-button {
+  background: #e11eff !important;
+  border-color: #e11eff !important;
+  color: #ffffff !important;
+}
+
+.morado .p-button:hover,
+.morado .p-button:focus {
+  background: #af12c7 !important;
+  border-color: #af12c7 !important;
+  color: #ffffff !important;
+}
+
+.naranja .p-button{
+  background-color: #ffd07e !important;
+  border-color: #ffd07e !important;
+  color: #000000 !important;
+  margin-top: 2%;
+}
+
+.naranja .p-button:hover,
+.naranja .p-button:focus {
+  background-color: #fabf59 !important;
+  border-color: #fabf59 !important;
+  color: #000000 !important;
+}
+body, .dosis{
+  font-family: "Dosis", sans-serif;
+  font-size: large;
+  font-weight: weight;
+  font-style: normal;
+}
